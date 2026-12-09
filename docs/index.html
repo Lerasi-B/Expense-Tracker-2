@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Expense Tracker | Track Smart</title>
+
+<link rel="stylesheet" href="./css/bootstrap.min.css">
+
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+html {
+scroll-behavior: smooth;
+}
+
+body {
+background-color: #050505;
+color: white;
+font-family: Arial, sans-serif;
+}
+
+/* HEADER */
+
+.navbar {
+background-color: #111;
+padding: 18px 5%;
+border-bottom: 2px solid lime;
+box-shadow: 0 0 15px rgba(0,255,0,0.2);
+}
+
+.navbar-brand {
+color: lime !important;
+font-size: 25px;
+font-weight: bold;
+letter-spacing: 2px;
+}
+
+.navbar-nav .nav-link {
+color: white !important;
+font-size: 16px;
+font-weight: bold;
+margin-left: 18px;
+transition: 0.3s;
+}
+
+.navbar-nav .nav-link:hover {
+color: lime !important;
+text-shadow: 0 0 10px lime;
+}
+
+/* HERO SECTION */
+
+.hero {
+min-height: 480px;
+padding: 90px 20px 60px;
+text-align: center;
+background: radial-gradient(circle at top, #172117, #050505 65%);
+}
+
+.hero h3 {
+color: white;
+font-size: 30px;
+font-weight: bold;
+letter-spacing: 5px;
+}
+
+.hero h1 {
+color: lime;
+font-size: clamp(35px, 6vw, 75px);
+font-weight: 900;
+margin: 20px 0;
+text-shadow: 0 0 10px lime, 0 0 25px green;
+}
+
+.hero p {
+color: #ccc;
+font-size: 19px;
+max-width: 750px;
+margin: auto;
+line-height: 1.8;
+}
+
+.hero .tagline {
+color: magenta;
+font-size: 25px;
+font-weight: bold;
+margin-top: 25px;
+text-shadow: 0 0 12px magenta;
+}
+
+/* THREE MAIN BUTTONS */
+
+.main-buttons {
+padding: 55px 20px 85px;
+}
+
+.main-card {
+min-height: 230px;
+padding: 30px 20px;
+border-radius: 25px;
+text-decoration: none;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+text-align: center;
+transition: 0.4s ease;
+margin-bottom: 20px;
+}
+
+.main-card h2 {
+font-size: 32px;
+font-weight: 900;
+}
+
+.main-card p {
+font-size: 16px;
+margin-top: 12px;
+}
+
+.signup-card {
+background: #aaff00;
+color: black;
+box-shadow: 0 0 15px lime, 0 0 35px green;
+}
+
+.login-card {
+background: #8b00ff;
+color: white;
+box-shadow: 0 0 15px magenta, 0 0 35px purple;
+}
+
+.about-card {
+background: #00d9ff;
+color: black;
+box-shadow: 0 0 15px cyan, 0 0 35px blue;
+}
+
+.main-card:hover {
+transform: translateY(-12px) scale(1.04);
+filter: brightness(1.2);
+}
+
+/* ABOUT SECTION */
+
+.about-section {
+padding: 80px 20px;
+background: #101010;
+border-top: 1px solid #333;
+border-bottom: 1px solid #333;
+}
+
+.section-heading {
+color: lime;
+font-size: 38px;
+font-weight: bold;
+text-align: center;
+margin-bottom: 30px;
+text-shadow: 0 0 12px green;
+}
+
+.about-section p {
+color: #ccc;
+font-size: 18px;
+line-height: 2;
+text-align: center;
+max-width: 950px;
+margin: auto;
+}
+
+/* SERVICES SECTION */
+
+.services {
+padding: 80px 20px;
+}
+
+.service-box {
+background: #151515;
+border: 1px solid #333;
+border-radius: 18px;
+padding: 35px 20px;
+text-align: center;
+min-height: 210px;
+transition: 0.4s;
+margin-bottom: 20px;
+}
+
+.service-box:hover {
+border-color: lime;
+box-shadow: 0 0 20px rgba(0,255,0,0.4);
+transform: translateY(-8px);
+}
+
+.service-box h3 {
+color: cyan;
+font-size: 23px;
+font-weight: bold;
+margin-bottom: 18px;
+}
+
+.service-box p {
+color: #ccc;
+line-height: 1.8;
+}
+
+/* FOOTER */
+
+footer {
+background: #111;
+border-top: 2px solid lime;
+text-align: center;
+padding: 30px 15px;
+}
+
+footer h3 {
+color: lime;
+font-weight: bold;
+margin-bottom: 12px;
+}
+
+footer p {
+color: #aaa;
+margin-bottom: 5px;
+}
+
+/* RESPONSIVENESS */
+
+@media (max-width: 768px) {
+
+.hero {
+padding-top: 65px;
+}
+
+.hero h3 {
+font-size: 21px;
+letter-spacing: 3px;
+}
+
+.hero p {
+font-size: 16px;
+}
+
+.main-card {
+min-height: 190px;
+}
+
+.section-heading {
+font-size: 29px;
+}
+
+.about-section p {
+font-size: 16px;
+}
+
+.navbar-nav .nav-link {
+margin-left: 0;
+padding: 12px 0;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER / NAVIGATION -->
+
+<nav class="navbar navbar-expand-lg">
+
+<div class="container-fluid">
+
+<a class="navbar-brand" href="trackhome.html">
+TRACK<span style="color:magenta;">SMART</span>
+</a>
+
+<button class="navbar-toggler bg-light" type="button"
+data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+
+<span class="navbar-toggler-icon"></span>
+
+</button>
+
+<div class="collapse navbar-collapse" id="navbarMenu">
+
+<ul class="navbar-nav ms-auto">
+
+<li class="nav-item">
+<a class="nav-link" href="#home">HOME</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="#about">ABOUT</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="#services">SERVICES</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="track-Signin.html">LOGIN</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="track-signup.html">SIGN UP</a>
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</nav>
+
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+
+<h3>WELCOME TO YOUR</h3>
+
+<h1>EXPENSE TRACKER</h1>
+
+<p>
+Take control of your finances. Monitor your income,
+manage your expenses and make smarter financial decisions.
+Your money deserves proper management.
+</p>
+
+<div class="tagline">
+TRACK SMART, SPEND WISE!
+</div>
+
+</section>
+
+
+<!-- THREE MAIN BUTTONS -->
+
+<section class="main-buttons">
+
+<div class="container">
+
+<div class="row g-4">
+
+<div class="col-md-4">
+
+<a href="track-signup.html" class="main-card signup-card">
+
+<h2>SIGN UP</h2>
+
+<p>
+Create your account and begin your
+financial management journey.
+</p>
+
+</a>
+
+</div>
+
+
+<div class="col-md-4">
+
+<a href="track-Signin.html" class="main-card login-card">
+
+<h2>LOGIN</h2>
+
+<p>
+Welcome back! Sign in to access
+your personal financial dashboard.
+</p>
+
+</a>
+
+</div>
+
+
+<div class="col-md-4">
+
+<a href="#about" class="main-card about-card">
+
+<h2>ABOUT US</h2>
+
+<p>
+Discover how our platform helps
+you manage your money.
+</p>
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ABOUT SECTION -->
+
+<section class="about-section" id="about">
+
+<div class="container">
+
+<h2 class="section-heading">
+ABOUT OUR EXPENSE TRACKER
+</h2>
+
+<p>
+Expense Tracker is a smart financial management platform
+designed to help individuals take control of their money.
+It provides users with a convenient way to record income,
+monitor daily expenses, organize financial transactions
+and keep track of their available balance.
+
+<br><br>
+
+Our platform makes financial record keeping easier by
+bringing income and expenses together in one place.
+Users can review their financial activities, understand
+their spending patterns and make better financial decisions.
+
+<br><br>
+
+Our mission is to encourage financial discipline,
+responsible spending and smarter money management.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- SERVICES SECTION -->
+
+<section class="services" id="services">
+
+<div class="container">
+
+<h2 class="section-heading">
+OUR SERVICES
+</h2>
+
+<div class="row g-4">
+
+<div class="col-md-4">
+
+<div class="service-box">
+
+<h3>INCOME TRACKING</h3>
+
+<p>
+Record and monitor money received
+from different sources.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="col-md-4">
+
+<div class="service-box">
+
+<h3>EXPENSE MANAGEMENT</h3>
+
+<p>
+Record, organize and monitor your
+daily spending activities.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="col-md-4">
+
+<div class="service-box">
+
+<h3>FINANCIAL SUMMARY</h3>
+
+<p>
+View your total income, expenses
+and available account balance.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+<h3>TRACKSMART</h3>
+
+<p>Track Smart, Spend Wise.</p>
+
+<p>&copy; 2026 Expense Tracker. All Rights Reserved.</p>
+
+</footer>
+
+
+<script src="./js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

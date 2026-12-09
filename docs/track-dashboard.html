@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Expense Tracker Dashboard</title>
+
+<link rel="stylesheet" href="./css/bootstrap.min.css">
+
+<style>
+
+* {
+padding: 0;
+margin: 0;
+box-sizing: border-box;
+}
+
+body {
+background-color: #f2f2f2;
+font-family: Arial, sans-serif;
+}
+
+.dashboard-header {
+background-color: navy;
+padding: 20px;
+color: white;
+}
+
+.profile,
+.logout {
+border-radius: 30px;
+padding: 10px 20px;
+color: white;
+border: none;
+}
+
+.profile {
+background-color: red;
+}
+
+.logout {
+background-color: crimson;
+}
+
+.dashboard-card {
+text-align: center;
+margin-bottom: 15px;
+cursor: pointer;
+transition: 0.3s;
+padding: 25px;
+border-radius: 20px;
+background-color: rgb(240, 146, 146);
+}
+
+.dashboard-card:hover {
+transform: translateY(-4px);
+box-shadow: 0 5px 15px rgba(130, 163, 235, 0.15);
+}
+
+.Income {
+background-color: rgb(104, 129, 236);
+}
+
+.Expenses{background-color: rgb(195, 37, 243);}
+.History {
+background-color: rgb(243, 13, 186);
+border: 2px solid skyblue;
+}
+
+.Add {
+background-color: red;
+color: white;
+}
+
+.Income2 {
+background-color: magenta;
+}
+
+.Add2 {
+background-color: yellow;
+}
+
+.amount {
+font-weight: bold;
+font-size: 25px;
+margin-top: 10px;
+}
+
+#dashboardMessage {
+color: white;
+}
+
+a {
+text-decoration: none;
+color: black;
+}
+
+.category-item {
+border: 1px solid #ddd;
+padding: 15px;
+margin-bottom: 10px;
+border-radius: 10px;
+background-color: white;
+}
+
+.metric-card {
+padding: 20px;
+border-radius: 15px;
+background-color: white;
+text-align: center;
+height: 100%;
+box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+.metric-card h5 {
+font-size: 16px;
+}
+
+.metric-value {
+font-size: 24px;
+font-weight: bold;
+overflow-wrap: anywhere;
+}
+
+.section-heading {
+color: navy;
+font-weight: bold;
+}
+
+#categoryMessage {
+display: none;
+}
+
+@media(max-width: 576px) {
+
+.dashboard-card {
+font-size: 18px;
+padding: 20px 10px;
+}
+
+.profile,
+.logout {
+padding: 8px 12px;
+font-size: 13px;
+}
+
+.metric-value {
+font-size: 20px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- DASHBOARD HEADER -->
+
+<div class="container-fluid dashboard-header">
+
+<div class="row align-items-center">
+
+<div class="col-md-6 col-12 text-center text-md-start">
+
+<h2>EXPENSE TRACKER</h2>
+
+<p class="mb-0">Manage your money wisely.</p>
+
+</div>
+
+<div class="col-md-6 col-12 text-center text-md-end mt-3 mt-md-0">
+
+<span id="userName" class="me-2">
+Welcome!
+</span>
+
+<button class="profile" type="button" onclick="showProfile()">
+👤 Profile
+</button>
+
+<button class="logout ms-2" type="button" onclick="logout()">
+Logout
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ACCOUNT BALANCE -->
+
+<div class="container-fluid bg-dark p-4">
+
+<div class="row justify-content-center">
+
+<div class="col-lg-8 col-12">
+
+<div class="p-4 text-center fw-bold"
+style="background-color:rgb(0, 204, 255); border-radius:20px;">
+
+<h3>Account Balance</h3>
+
+<div class="amount" id="balance">
+₦0.00
+</div>
+
+<p id="dashboardMessage">
+Loading financial information...
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- FINANCIAL SUMMARY -->
+
+<div class="row justify-content-center mt-4">
+
+<div class="col-lg-4 col-md-6 col-12">
+
+<div class="dashboard-card Expenses">
+
+<h4>Total Expenses 🧾</h4>
+
+<div class="amount" id="totalExpenses">
+₦0.00
+</div>
+
+</div>
+
+</div>
+
+
+<div class="col-lg-4 col-md-6 col-12">
+
+<div class="dashboard-card Income">
+
+<h4>Total Income 💰</h4>
+
+<div class="amount" id="totalIncome">
+₦0.00
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- MONTHLY FINANCIAL INFORMATION -->
+
+<div class="container my-4">
+
+<h3 class="section-heading text-center mb-4">
+Monthly Financial Overview
+</h3>
+
+<div class="row g-3">
+
+<div class="col-lg-3 col-md-6 col-12">
+
+<div class="metric-card">
+
+<h5>Monthly Income 💰</h5>
+
+<div class="metric-value text-success" id="monthlyIncome">
+₦0.00
+</div>
+
+</div>
+
+</div>
+
+
+<div class="col-lg-3 col-md-6 col-12">
+
+<div class="metric-card">
+
+<h5>Monthly Expenses 🧾</h5>
+
+<div class="metric-value text-danger" id="monthlyExpenses">
+₦0.00
+</div>
+
+</div>
+
+</div>
+
+
+<div class="col-lg-3 col-md-6 col-12">
+
+<div class="metric-card">
+
+<h5>Number of Expenses</h5>
+
+<div class="metric-value" id="expenseCount">
+0
+</div>
+
+</div>
+
+</div>
+
+
+<div class="col-lg-3 col-md-6 col-12">
+
+<div class="metric-card">
+
+<h5>Biggest Spending Category</h5>
+
+<div class="metric-value" id="biggestCategory">
+N/A
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- DASHBOARD MENU -->
+
+<div class="container my-5">
+
+<div class="row justify-content-center">
+
+<div class="col-lg-10 col-12 p-4 bg-dark">
+
+<h3 class="text-center text-white mb-4">
+Dashboard Menu
+</h3>
+
+<div class="row">
+
+<div class="col-md-6 col-12">
+
+<div class="dashboard-card Expenses">
+Expenses 🧾
+</div>
+
+<div class="dashboard-card Income">
+Income 💰
+</div>
+
+<a href="track-expense.html">
+
+<div class="dashboard-card Add">
+Add Transaction ➕
+</div>
+
+</a>
+
+</div>
+
+
+<div class="col-md-6 col-12">
+
+<a href="track-history.html">
+
+<div class="dashboard-card History">
+Transaction History 📊
+</div>
+
+</a>
+
+
+<a href="#categorySection">
+
+<div class="dashboard-card Add2">
+Manage Categories 📂
+</div>
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- CATEGORY MANAGEMENT -->
+
+<div class="container my-5" id="categorySection">
+
+<div class="card shadow">
+
+<div class="card-header bg-primary text-white">
+
+<h3 class="mb-0">
+Category Management 📂
+</h3>
+
+</div>
+
+
+<div class="card-body">
+
+<p>
+Organise your transactions by creating and managing categories.
+</p>
+
+
+<h5>Add New Category</h5>
+
+<form id="categoryForm">
+
+<div class="input-group mb-3">
+
+<input
+type="text"
+id="categoryName"
+class="form-control"
+placeholder="Enter category name"
+maxlength="50"
+required
+>
+
+<button
+type="submit"
+class="btn btn-primary"
+id="categorySubmit"
+>
+Add Category
+</button>
+
+</div>
+
+</form>
+
+
+<div id="categoryMessage" class="alert"></div>
+
+<hr>
+
+
+<h5 class="mb-3">My Categories</h5>
+
+<div id="categoryList">
+Loading categories...
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- PROFILE MODAL -->
+
+<div class="modal fade" id="profileModal" tabindex="-1">
+
+<div class="modal-dialog modal-dialog-centered">
+
+<div class="modal-content">
+
+<div class="modal-header">
+
+<h5 class="modal-title">
+My Profile
+</h5>
+
+<button type="button"
+class="btn-close"
+data-bs-dismiss="modal">
+</button>
+
+</div>
+
+
+<div class="modal-body">
+
+<p><strong>Name:</strong> <span id="profileName">Not available</span></p>
+
+<p><strong>Email:</strong> <span id="profileEmail">Not available</span></p>
+
+<p><strong>Phone:</strong> <span id="profilePhone">Not available</span></p>
+
+<p><strong>State:</strong> <span id="profileState">Not available</span></p>
+
+<p><strong>Gender:</strong> <span id="profileGender">Not available</span></p>
+
+<p><strong>Date of Birth:</strong> <span id="profileDob">Not available</span></p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- EDIT CATEGORY MODAL -->
+
+<div class="modal fade" id="editCategoryModal" tabindex="-1">
+
+<div class="modal-dialog modal-dialog-centered">
+
+<div class="modal-content">
+
+<div class="modal-header">
+
+<h5 class="modal-title">
+Edit Category
+</h5>
+
+<button type="button"
+class="btn-close"
+data-bs-dismiss="modal">
+</button>
+
+</div>
+
+
+<div class="modal-body">
+
+<form id="editCategoryForm">
+
+<input type="hidden" id="editCategoryId">
+
+<label for="editCategoryName" class="form-label">
+Category Name
+</label>
+
+<input
+type="text"
+id="editCategoryName"
+class="form-control"
+maxlength="50"
+required
+>
+
+<button type="submit" class="btn btn-primary mt-3">
+Save Changes
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- BOOTSTRAP JAVASCRIPT -->
+
+<script src="./js/bootstrap.bundle.min.js"></script>
+
+<!-- DASHBOARD JAVASCRIPT -->
+
+<script src="./js/javascript4Dashboard.js"></script>
+
+</body>
+
+</html>

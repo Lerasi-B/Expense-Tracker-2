@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Transaction History | TrackSmart</title>
+
+<link rel="stylesheet" href="./css/bootstrap.min.css">
+
+<style>
+* {
+box-sizing: border-box;
+}
+
+body {
+margin: 0;
+background: rgb(157, 157, 228);
+font-family: Arial, sans-serif;
+color: #1e293b;
+}
+
+.navbar {
+background: #10243e;
+padding: 18px 30px;
+}
+
+.logo {
+color: white;
+font-size: 23px;
+font-weight: bold;
+text-decoration: none;
+}
+
+.logo span {
+color: #38d6c4;
+}
+
+.nav-link-custom {
+color: #dce6f2;
+text-decoration: none;
+margin-left: 22px;
+font-size: 14px;
+}
+
+.nav-link-custom:hover {
+color: #38d6c4;
+}
+
+.main-container {
+max-width: 1250px;
+margin: auto;
+padding: 35px 20px;
+}
+
+.page-title {
+font-size: 30px;
+font-weight: bold;
+margin-bottom: 8px;
+}
+
+.page-subtitle {
+color: #64748b;
+margin-bottom: 30px;
+}
+
+.summary-card {
+background: white;
+border-radius: 15px;
+padding: 24px;
+box-shadow: 0 4px 15px rgba(15, 35, 65, 0.05);
+height: 100%;
+border: 1px solid #edf1f6;
+}
+
+.summary-label {
+color: #64748b;
+font-size: 14px;
+margin-bottom: 12px;
+}
+
+.summary-value {
+font-size: 25px;
+font-weight: bold;
+word-break: break-word;
+}
+
+.income-value {
+color: #16a085;
+}
+
+.expense-value {
+color: #e05252;
+}
+
+.balance-value {
+color: #183b65;
+}
+
+.filter-card {
+background: white;
+padding: 22px;
+border-radius: 15px;
+margin-top: 30px;
+box-shadow: 0 4px 15px rgba(15, 35, 65, 0.04);
+border: 1px solid #edf1f6;
+}
+
+.filter-title {
+font-weight: bold;
+margin-bottom: 18px;
+font-size: 17px;
+}
+
+.form-label {
+font-size: 13px;
+font-weight: 600;
+color: #64748b;
+}
+
+.form-control,
+.form-select {
+padding: 11px;
+border-radius: 9px;
+border: 1px solid #dbe3ed;
+}
+
+.form-control:focus,
+.form-select:focus {
+border-color: #38bdb0;
+box-shadow: 0 0 0 3px rgba(56, 189, 176, 0.12);
+}
+
+.transaction-card {
+background: white;
+margin-top: 25px;
+border-radius: 15px;
+overflow: hidden;
+box-shadow: 0 4px 15px rgba(15, 35, 65, 0.05);
+border: 1px solid #edf1f6;
+}
+
+.transaction-header {
+padding: 22px;
+border-bottom: 1px solid #edf1f6;
+}
+
+.transaction-header h4 {
+font-weight: bold;
+margin: 0;
+}
+
+.transaction-header p {
+color: #64748b;
+margin: 7px 0 0;
+font-size: 14px;
+}
+
+table {
+min-width: 850px;
+width: 100%;
+border-collapse: collapse;
+}
+
+thead {
+background: #f8fafc;
+}
+
+th {
+color: #64748b;
+font-size: 12px;
+text-transform: uppercase;
+letter-spacing: 0.5px;
+padding: 16px;
+white-space: nowrap;
+}
+
+td {
+padding: 17px 16px;
+border-bottom: 1px solid #edf1f6;
+font-size: 14px;
+vertical-align: middle;
+}
+
+tbody tr:hover {
+background: #f8fbff;
+}
+
+.transaction-description {
+font-weight: 600;
+}
+
+.badge-income,
+.badge-expense {
+padding: 7px 12px;
+border-radius: 20px;
+font-size: 12px;
+}
+
+.badge-income {
+background: #e6f7f2;
+color: #13866c;
+}
+
+.badge-expense {
+background: #fff0f0;
+color: #d94c4c;
+}
+
+.amount-income {
+color: #159777;
+font-weight: bold;
+}
+
+.amount-expense {
+color: #dc4c4c;
+font-weight: bold;
+}
+
+.action-btn {
+border: none;
+padding: 7px 11px;
+border-radius: 7px;
+font-size: 12px;
+cursor: pointer;
+margin-right: 4px;
+}
+
+.edit-btn {
+background: #eaf2ff;
+color: #2864c5;
+}
+
+.delete-btn {
+background: #fff0f0;
+color: #d94c4c;
+}
+
+.empty-state {
+text-align: center;
+padding: 45px 20px;
+color: #64748b;
+}
+
+.footer {
+text-align: center;
+padding: 25px;
+color: #64748b;
+font-size: 13px;
+}
+
+.modal-content {
+border: none;
+border-radius: 15px;
+}
+
+@media (max-width: 768px) {
+.navbar {
+padding: 15px;
+}
+
+.logo{
+font-size: 20px;
+}
+
+.nav-link-custom {
+margin-left: 12px;
+font-size: 12px;
+}
+
+.main-container {
+padding: 25px 14px;
+}
+
+.page-title {
+font-size: 25px;
+}
+
+.summary-value {
+font-size: 22px;
+}
+
+.summary-card,
+.filter-card {
+padding: 18px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+<div class="container-fluid d-flex justify-content-between align-items-center flex-wrap">
+
+<a href="track-dashboard.html" class="logo">
+Track<span>Smart</span>
+</a>
+
+<div class="d-flex align-items-center flex-wrap">
+<a href="track-dashboard.html" class="nav-link-custom">Dashboard</a>
+<a href="track-expense.html" class="nav-link-custom">Add Transaction</a>
+<a href="track-history.html" class="nav-link-custom">History</a>
+</div>
+
+</div>
+</nav>
+
+
+<main class="main-container">
+
+<h1 class="page-title">Transaction History</h1>
+
+<p class="page-subtitle">
+Monitor, search and manage all your financial transactions.
+</p>
+
+
+<!-- FINANCIAL SUMMARY -->
+
+<div class="row g-3">
+
+<div class="col-12 col-md-4">
+<div class="summary-card">
+<div class="summary-label">Total Income</div>
+<div class="summary-value income-value" id="historyIncome">
+₦0.00
+</div>
+</div>
+</div>
+
+<div class="col-12 col-md-4">
+<div class="summary-card">
+<div class="summary-label">Total Expenses</div>
+<div class="summary-value expense-value" id="historyExpenses">
+₦0.00
+</div>
+</div>
+</div>
+
+<div class="col-12 col-md-4">
+<div class="summary-card">
+<div class="summary-label">Net Balance</div>
+<div class="summary-value balance-value" id="historyBalance">
+₦0.00
+</div>
+</div>
+</div>
+
+</div>
+
+
+<!-- FILTERS -->
+
+<section class="filter-card">
+
+<h5 class="filter-title">Filter Transactions</h5>
+
+<div class="row g-3">
+
+<div class="col-12 col-md-6 col-lg-3">
+<label for="searchInput" class="form-label">Search</label>
+
+<input
+type="text"
+id="searchInput"
+class="form-control"
+placeholder="Search description..."
+>
+</div>
+
+<div class="col-12 col-md-6 col-lg-3">
+<label for="typeFilter" class="form-label">
+Transaction Type
+</label>
+
+<select id="typeFilter" class="form-select">
+<option value="">All Transactions</option>
+<option value="income">Income</option>
+<option value="expense">Expenses</option>
+</select>
+</div>
+
+<div class="col-12 col-md-6 col-lg-3">
+<label for="categoryFilter" class="form-label">
+Category
+</label>
+
+<select id="categoryFilter" class="form-select">
+<;option value="">All Categories</option>
+</select>
+</div>
+
+<div class="col-12 col-md-6 col-lg-3">
+<label for="monthFilter" class="form-label">Month</label>
+
+<input
+type="month"
+id="monthFilter"
+class="form-control"
+>
+</div>
+
+</div>
+
+<button class="btn btn-outline-secondary btn-sm mt-3"
+id="clearFilters">
+Clear Filters
+</button>
+
+</section>
+
+
+<!-- TRANSACTION TABLE -->
+
+<section class="transaction-card">
+
+<div class="transaction-header">
+<h4>All Transactions</h4>
+<p id="transactionCount">
+Loading transactions...
+</p>
+</div>
+
+<div class="table-responsive">
+
+<table>
+
+<thead>
+<tr>
+<th>Description</th>
+<th>Category</th>
+<th>Type</th>
+<th>Date</th>
+<th>Amount</th>
+<th>Actions</th>
+</tr>
+</thead>
+
+<tbody id="transactionTable">
+<tr>
+<td colspan="6">
+<div class="empty-state">
+Loading transactions...
+</div>
+</td>
+</tr>
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+
+</main>
+
+
+<!-- EDIT TRANSACTION MODAL -->
+
+<div class="modal fade" id="editModal" tabindex="-1">
+
+<div class="modal-dialog modal-dialog-centered">
+
+<div class="modal-content">
+
+<div class="modal-header">
+<h5 class="modal-title">Edit Transaction</h5>
+
+<button type="button"
+class="btn-close"
+data-bs-dismiss="modal">
+</button>
+</div>
+
+<div class="modal-body">
+
+<form id="editForm">
+
+<input type="hidden" id="editId">
+
+<div class="mb-3">
+<label class="form-label">Description</label>
+
+<input
+type="text"
+id="editDescription"
+class="form-control"
+required
+>
+</div>
+
+<div class="mb-3">
+<label class="form-label">Amount (₦)</label>
+
+<input
+type="number"
+id="editAmount"
+class="form-control"
+min="0.01"
+step="0.01"
+required
+>
+</div>
+
+<div class="mb-3">
+<label class="form-label">Transaction Type</label>
+
+<select id="editType" class="form-select" required>
+<option value="income">Income</option>
+<option value="expense">Expense</option>
+</select>
+</div>
+
+<div class="mb-3">
+<label class="form-label">Category</label>
+
+<select id="editCategory" class="form-select">
+<option value="">No category</option>
+</select>
+</div>
+
+<div class="mb-3">
+<label class="form-label">Transaction Date</label>
+
+<input
+type="date"
+id="editDate"
+class="form-control"
+required
+>
+</div>
+
+<button type="submit" class="btn btn-primary w-100">
+Save Changes
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<footer class="footer">
+TrackSmart &copy; 2026. Manage your money wisely.
+</footer>
+
+
+<script src="../bootstrap5/js/bootstrap.bundle.min.js"></script>
+
+
+<script>
+
+// ==========================================
+// CONFIGURATION
+// ==========================================
+
+const API_URL = 'http://localhost:3000/api';
+
+const token = localStorage.getItem('access_token');
+
+let allTransactions = [];
+let allCategories = [];
+
+
+// ==========================================
+// CHECK LOGIN
+// ==========================================
+
+if (!token) {
+window.location.href = 'track-Signin.html';
+}
+
+
+// ==========================================
+// API REQUEST FUNCTION
+// ==========================================
+
+async function apiRequest(endpoint, options = {}) {
+
+const response = await fetch(`${API_URL}${endpoint}`, {
+
+...options,
+
+headers: {
+'Content-Type': 'application/json',
+'Authorization': `Bearer ${token}`,
+...options.headers
+}
+
+});
+
+const data = await response.json();
+
+if (!response.ok) {
+throw new Error(data.message || 'Something went wrong');
+}
+
+return data;
+}
+
+
+// ==========================================
+// FORMAT NAIRA
+// ==========================================
+
+function formatMoney(amount) {
+
+return Number(amount || 0).toLocaleString('en-NG', {
+style: 'currency',
+currency: 'NGN',
+minimumFractionDigits: 2
+});
+
+}
+
+
+// ==========================================
+// LOAD CATEGORIES
+// ==========================================
+
+async function loadCategories() {
+
+try {
+
+const data = await apiRequest('/categories');
+
+allCategories = data.categories || data.data || [];
+
+const categoryFilter =
+document.getElementById('categoryFilter');
+
+const editCategory =
+document.getElementById('editCategory');
+
+categoryFilter.innerHTML =
+'<option value="">All Categories</option>';
+
+editCategory.innerHTML =
+'<option value="">No category</option>';
+
+allCategories.forEach(category => {
+
+const option1 = document.createElement('option');
+
+option1.value = category.id;
+option1.textContent = category.name;
+
+categoryFilter.appendChild(option1);
+
+
+const option2 = document.createElement('option');
+
+option2.value = category.id;
+option2.textContent = category.name;
+
+editCategory.appendChild(option2);
+
+});
+
+} catch (error) {
+
+console.error('Category error:', error.message);
+
+}
+
+}
+
+
+// ==========================================
+// GET CATEGORY NAME
+// ==========================================
+
+function getCategoryName(categoryId) {
+
+const category = allCategories.find(
+item => String(item.id) === String(categoryId)
+);
+
+return category ? category.name : 'Uncategorized';
+
+}
+
+
+// ==========================================
+// LOAD FINANCIAL SUMMARY
+// ==========================================
+
+async function loadSummary() {
+
+try {
+
+const data = await apiRequest('/transactions/summary');
+
+document.getElementById('historyIncome').textContent =
+formatMoney(data.totalIncome);
+
+document.getElementById('historyExpenses').textContent =
+formatMoney(data.totalExpenses);
+
+document.getElementById('historyBalance').textContent =
+formatMoney(data.balance);
+
+} catch (error) {
+
+console.error('Summary error:', error.message);
+
+}
+
+}
+
+
+// ==========================================
+// LOAD TRANSACTIONS
+// ==========================================
+
+async function loadTransactions() {
+
+const table = document.getElementById('transactionTable');
+
+table.innerHTML = `
+<tr>
+<td colspan="6">
+<div class="empty-state">Loading transactions...</div>
+</td>
+</tr>
+`;
+
+try {
+
+const data = await apiRequest('/transactions');
+
+allTransactions = data.transactions || [];
+
+displayTransactions();
+
+} catch (error) {
+
+table.innerHTML = `
+<tr>
+<td colspan="6">
+<div class="empty-state text-danger">
+${escapeHTML(error.message)}
+</div>
+</td>
+</tr>
+`;
+
+document.getElementById('transactionCount').textContent =
+'Unable to load transactions';
+
+}
+
+}
+
+
+// ==========================================
+// SAFE HTML TEXT
+// ==========================================
+
+function escapeHTML(value) {
+
+return String(value ?? '').replace(/[&<>"']/g, character => ({
+'&': '&amp;',
+'<': '&lt;',
+'>': '&gt;',
+'"': '&quot;',
+"'": '&#039;'
+})[character]);
+
+}
+
+
+// ==========================================
+// DISPLAY TRANSACTIONS
+// ==========================================
+
+function displayTransactions() {
+
+const table = document.getElementById('transactionTable');
+
+const search =
+document.getElementById('searchInput').value.toLowerCase();
+
+const type =
+document.getElementById('typeFilter').value;
+
+const category =
+document.getElementById('categoryFilter').value;
+
+const month =
+document.getElementById('monthFilter').value;
+
+
+const filtered = allTransactions.filter(transaction => {
+
+const matchesSearch =
+(transaction.description || '').toLowerCase().includes(search);
+
+const matchesType =
+!type || transaction.type === type;
+
+const matchesCategory =
+!category ||
+String(transaction.category_id) === String(category);
+
+const matchesMonth =
+!month ||
+(transaction.transaction_date || '').startsWith(month);
+
+return matchesSearch &&
+matchesType &&
+matchesCategory &&
+matchesMonth;
+
+});
+
+
+document.getElementById('transactionCount').textContent =
+`${filtered.length} transaction(s) found`;
+
+
+if (filtered.length === 0) {
+
+table.innerHTML = `
+<tr>
+<td colspan="6">
+<div class="empty-state">
+No transactions found.
+</div>
+</td>
+</tr>
+`;
+
+return;
+
+}
+
+
+table.innerHTML = filtered.map(transaction => {
+
+const isIncome = transaction.type === 'income';
+
+const badgeClass = isIncome
+? 'badge-income'
+: 'badge-expense';
+
+const amountClass = isIncome
+? 'amount-income'
+: 'amount-expense';
+
+const sign = isIncome ? '+' : '-';
+
+return `
+
+<tr>
+
+<td class="transaction-description">
+${escapeHTML(transaction.description)}
+</td>
+
+<td>
+${escapeHTML(
+getCategoryName(transaction.category_id)
+)}
+</td>
+
+<td>
+<span class="${badgeClass}">
+${escapeHTML(transaction.type)}
+</span>
+</td>
+
+<td>
+${escapeHTML(transaction.transaction_date)}
+</td>
+
+<td class="${amountClass}">
+${sign}${formatMoney(transaction.amount)}
+</td>
+
+<td>
+
+<button
+class="action-btn edit-btn"
+onclick="openEditModal('${escapeHTML(transaction.id)}')">
+Edit
+</button>
+
+<button
+class="action-btn delete-btn"
+onclick="deleteTransaction('${escapeHTML(transaction.id)}')">
+Delete
+</button>
+
+</td>
+
+</tr>
+
+`;
+
+}).join('');
+
+}
+
+
+// ==========================================
+// OPEN EDIT MODAL
+// ==========================================
+
+function openEditModal(id) {
+
+const transaction = allTransactions.find(
+item => String(item.id) === String(id)
+);
+
+if (!transaction) {
+alert('Transaction not found');
+return;
+}
+
+document.getElementById('editId').value = transaction.id;
+
+document.getElementById('editDescription').value =
+transaction.description;
+
+document.getElementById('editAmount').value =
+transaction.amount;
+
+document.getElementById('editType').value =
+transaction.type;
+
+document.getElementById('editCategory').value =
+transaction.category_id || '';
+
+document.getElementById('editDate').value =
+transaction.transaction_date;
+
+
+const modal = new bootstrap.Modal(
+document.getElementById('editModal')
+);
+
+modal.show();
+
+}
+
+
+// ==========================================
+// UPDATE TRANSACTION
+// ==========================================
+
+document.getElementById('editForm').addEventListener(
+'submit',
+async function(event) {
+
+event.preventDefault();
+
+const id = document.getElementById('editId').value;
+
+const description =
+document.getElementById('editDescription').value.trim();
+;
+const amount =
+Number(document.getElementById('editAmount').value);
+
+const type =
+document.getElementById('editType').value;
+
+const categoryValue =
+document.getElementById('editCategory').value;
+
+const transaction_date =
+document.getElementById('editDate').value;
+
+
+if (!description || !Number.isFinite(amount) || amount <= 0) {
+
+alert('Enter a valid description and amount');
+
+return;
+
+}
+
+if (type === 'expense' && !categoryValue) {
+
+alert('Please select a category for this expense');
+
+return;
+
+}
+
+
+const category_id = categoryValue
+? Number(categoryValue)
+: null;
+
+
+try {
+
+const data = await apiRequest(
+`/transactions/${encodeURIComponent(id)}`,
+{
+method: 'PATCH',
+
+body: JSON.stringify({
+description,
+amount,
+type,
+category_id,
+transaction_date
+})
+}
+);
+
+
+alert(data.message);
+
+bootstrap.Modal.getInstance(
+document.getElementById('editModal')
+).hide();
+
+
+await refreshPage();
+
+} catch (error) {
+
+alert(error.message);
+
+}
+
+}
+);
+
+
+// ==========================================
+// DELETE TRANSACTION
+// ==========================================
+
+async function deleteTransaction(id) {
+
+const confirmDelete = confirm(
+'Are you sure you want to delete this transaction?'
+);
+
+if (!confirmDelete) {
+return;
+}
+
+try {
+
+const data = await apiRequest(
+`/transactions/${encodeURIComponent(id)}`,
+{
+method: 'DELETE'
+}
+);
+
+alert(data.message);
+
+await refreshPage();
+
+} catch (error) {
+
+alert(error.message);
+
+}
+
+}
+
+
+// ==========================================
+// REFRESH PAGE DATA
+// ==========================================
+
+async function refreshPage() {
+
+await Promise.all([
+loadTransactions(),
+loadSummary()
+]);
+
+}
+
+
+// ==========================================
+// FILTER EVENT LISTENERS
+// ==========================================
+
+document.getElementById('searchInput').addEventListener(
+'input',
+displayTransactions
+);
+
+document.getElementById('typeFilter').addEventListener(
+'change',
+displayTransactions
+);
+
+document.getElementById('categoryFilter').addEventListener(
+'change',
+displayTransactions
+);
+
+document.getElementById('monthFilter').addEventListener(
+'change',
+displayTransactions
+);
+
+
+document.getElementById('clearFilters').addEventListener(
+'click',
+function() {
+
+document.getElementById('searchInput').value = '';
+
+document.getElementById('typeFilter').value = '';
+
+document.getElementById('categoryFilter').value = '';
+
+document.getElementById('monthFilter').value = '';
+
+displayTransactions();
+
+}
+);
+
+
+// ==========================================
+// INITIALIZE PAGE
+// ==========================================
+
+async function initializePage() {
+
+if (!token) {
+return;
+}
+
+await loadCategories();
+
+await refreshPage();
+
+}
+
+initializePage();
+
+</script>
+
+</body>
+</html>

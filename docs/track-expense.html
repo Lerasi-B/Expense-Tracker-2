@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Barry Expense Tracker</title>
+
+<style>
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: rgb(100, 5, 100);
+    color: white;
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+
+header {
+    background-color: rgb(54, 3, 54);
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+}
+
+.logins {
+    max-width: 850px;
+    width: 100%;
+    background-color: rgb(235, 129, 235);
+    color: black;
+    padding: 30px;
+    margin: 30px auto;
+    border-radius: 12px;
+}
+
+.summary {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 25px 0;
+}
+
+.summary div {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    flex: 1;
+    min-width: 150px;
+    text-align: center;
+}
+
+.Income {
+    color: green;
+}
+
+.Expense {
+    color: red;
+}
+
+form {
+    margin-top: 25px;
+}
+
+label {
+    display: block;
+    font-size: 18px;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    margin-bottom: 18px;
+    border: 1px solid purple;
+    border-radius: 5px;
+}
+
+.receipt-note {
+    font-size: 14px;
+    margin-top: -12px;
+    margin-bottom: 18px;
+}
+
+button {
+    font-size: 17px;
+    color: white;
+    background-color: purple;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: rgb(54, 3, 54);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#message {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+#categoryMessage {
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+#transactionList {
+    margin-top: 20px;
+}
+
+.transaction-item {
+    background-color: white;
+    padding: 15px;
+    margin-bottom: 12px;
+    border-radius: 6px;
+}
+
+.d-none {
+    display: none !important;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    header {
+        text-align: center;
+        flex-direction: column;
+    }
+
+    .logins {
+        padding: 18px;
+    }
+
+    .summary {
+        flex-direction: column;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <h2><a href="track-dashboard.html">← Back</a></h2>
+    <h1>Barry Expenses Tracker</h1>
+</header>
+
+<div class="logins">
+
+    <h2>Your Balance: <span id="balance">₦0.00</span></h2>
+
+    <div class="summary">
+
+        <div>
+            <h2 class="Income">Income</h2>
+            <h3 id="totalIncome">₦0.00</h3>
+        </div>
+
+        <div>
+            <h2 class="Expense">Expense</h2>
+            <h3 id="totalExpenses">₦0.00</h3>
+        </div>
+
+    </div>
+
+    <h2>Add Transaction</h2>
+
+    <form id="transactionForm" novalidate>
+
+        <label for="description">Description</label>
+        <input type="text" id="description"
+        placeholder="Enter description" maxlength="100" required>
+
+        <label for="amount">Amount (₦)</label>
+        <input type="number" id="amount"
+        placeholder="Enter amount" min="0.01" step="0.01" required>
+
+        <label for="type">Transaction Type</label>
+
+        <select id="type" name="type" required>
+            <option value="">Select transaction type</option>
+            <option value="expense">Expense</option>
+            <option value="income">Income</option>
+        </select>
+
+        <label for="category_id">Category</label>
+
+        <select id="category_id">
+            <option value="">Select category</option>
+        </select>
+
+        <button type="button" id="showCategoryForm">
+            + Add New Category
+        </button>
+
+        <div id="newCategoryForm" class="d-none"
+        style="margin-top: 15px;">
+
+            <label for="newCategoryName">New Category Name</label>
+
+            <input type="text" id="newCategoryName"
+            placeholder="Enter category name">
+
+            <label for="newCategoryType">Category Type</label>
+
+            <select id="newCategoryType">
+                <option value="">Select category type</option>
+                <option value="expense">Expense</option>
+                <option value="income">Income</option>
+            </select>
+
+            <button type="button" id="saveCategory">
+                Save Category
+            </button>
+
+            <button type="button" id="cancelCategory">
+                Cancel
+            </button>
+
+            <p id="categoryMessage"></p>
+
+        </div>
+
+        <label for="transaction_date">Date</label>
+
+        <input type="date" id="transaction_date" required>
+
+        <label for="receipt">Upload Receipt (Optional)</label>
+
+        <input
+            type="file"
+            id="receipt"
+            name="receipt"
+            accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf"
+        >
+
+        <p class="receipt-note">
+            Accepted formats: JPG, JPEG, PNG and PDF.
+            Maximum size: 2 MB.
+        </p>
+
+        <button type="submit">Submit Transaction</button>
+
+    </form>
+
+    <p id="message"></p>
+
+    <hr style="margin: 25px 0;">
+
+    <h2>Transaction History</h2>
+
+    <div id="transactionList">
+        <p>Loading transactions...</p>
+    </div>
+
+</div>
+
+<script src="./js/javascript4Expense.js"></script>
+
+</body>
+</html>
